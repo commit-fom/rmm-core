@@ -7,6 +7,7 @@ pragma abicoder v2;
 /// @dev     Generate PrimitiveEngine contracts
 
 import "./IPrimitiveFactory.sol";
+import "./PrimitiveEngine.sol";
 
 contract PrimitiveFactory is IPrimitiveFactory {
     event EngineCreated(address indexed from, address indexed risky, address indexed riskless, address engine);
