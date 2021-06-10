@@ -4,6 +4,8 @@ pragma solidity 0.8.0;
 import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import "../../interfaces/IPrimitiveEngine.sol";
 
+import "hardhat/console.sol";
+
 contract EngineCreate {
     using SafeERC20 for IERC20;
 
@@ -12,13 +14,14 @@ contract EngineCreate {
     address public stable;
     address public CALLER;
 
-    constructor(address _engine, address _risky, address _stable) {
+    constructor() {}
+    function initialize(address _engine, address _risky, address _stable) public {
       engine = _engine;
       risky = _risky;
       stable = _stable;
     }
 
-    function create(uint strike, uint sigma, uint time, uint riskyPrice) public { 
+    function create(uint strike, uint sigma, uint time, uint riskyPrice) public {
       CALLER = msg.sender;
       IPrimitiveEngine(engine).create(strike, sigma, time, riskyPrice);
     }
