@@ -50,7 +50,7 @@ describe('supply', function () {
 
   describe('fail cases', function () {
     it('fails to add 0 liquidity', async function () {
-      await expect(this.contracts.engineSupply.supply(poolId, parseWei('20').raw)).to.be.revertedWith('LiquidityError()')
+      await expect(this.contracts.engineSupply.supply(poolId, parseWei('0').raw)).to.be.revertedWith('LiquidityError()')
     })
 
     it('fails to add more to float than is available in the position liquidity', async function () {
