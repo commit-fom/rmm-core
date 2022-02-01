@@ -21,7 +21,7 @@ import "./interfaces/IPrimitiveFactory.sol";
 /// @author  Primitive
 /// @notice  Replicating Market Maker
 /// @dev     RMM-01
-contract PrimitiveEngine is IPrimitiveEngine {
+contract EchidnaPrimitiveEngine is IPrimitiveEngine {
     using ReplicationMath for int128;
     using Units for uint256;
     using SafeCast for uint256;
@@ -56,7 +56,7 @@ contract PrimitiveEngine is IPrimitiveEngine {
     /// @inheritdoc IPrimitiveEngineView
     uint256 public immutable override scaleFactorStable;
     /// @inheritdoc IPrimitiveEngineView
-    address public immutable override factory;
+    //address public immutable override factory;
     /// @inheritdoc IPrimitiveEngineView
     address public immutable override risky;
     /// @inheritdoc IPrimitiveEngineView
@@ -81,9 +81,12 @@ contract PrimitiveEngine is IPrimitiveEngine {
     }
 
     /// @notice Deploys an Engine with two tokens, a 'Risky' and 'Stable'
-    constructor() {
-        (factory, risky, stable, scaleFactorRisky, scaleFactorStable, MIN_LIQUIDITY) = IPrimitiveFactory(msg.sender)
-            .args();
+    constructor(address _risky, address _stable, uint256 _scaleFactorRisky, uint256 _scaleFactorStable, uint256 _min_liquidity) {
+        risky = _risky;
+        stable = _stable;
+        scaleFactorRisky = _scaleFactorRisky;
+        scaleFactorStable = _scaleFactorStable;
+        MIN_LIQUIDITY = _min_liquidity;
     }
 
     /// @return Risky token balance of this contract
